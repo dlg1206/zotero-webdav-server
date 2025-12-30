@@ -1,0 +1,22 @@
+# file: compose.yaml
+# description: Compose stack to launch the WebDAV server easier
+#
+# @author: Derek Garcia
+name: zotero-webdav
+services:
+  zotero-webdav:
+    image: zotero-webdav
+    build: .
+    container_name: zotero-webdav
+    pull_policy: never  # always use local copy
+    ports:
+      - "8081:80"
+    volumes:
+      # database for files
+      - zotero:/var/www/zotero
+      # mount for credentials
+      - apache:/usr/local/apache/var
+
+volumes:
+  zotero:
+  apache:
