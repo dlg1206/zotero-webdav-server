@@ -9,6 +9,8 @@ RUN apt update && apt install apache2 -y && rm -rf /var/lib/apt/lists/* \
     && touch /usr/local/apache/var/user.passwd \
     `# set permissions` \
     && chown -R www-data:www-data /var/www/zotero /usr/local/apache/var
+# copy user config script
+COPY user.sh /usr/local/bin/user
 # copy config
 COPY zotero.conf /etc/apache2/sites-enabled/
 
