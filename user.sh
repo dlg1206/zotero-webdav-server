@@ -1,18 +1,20 @@
 #!/bin/bash
 
+PASSWD_FILE="/usr/local/apache/var/user.passwd"
+
 # Function to add a user
 function add_user(){
-  htdigest "/usr/local/apache/var/user.passwd" "zotero" "$1" || { echo "Failed to add user \"$1\""; exit 1; }
+  htpasswd "$PASSWD_FILE" "$1" || { echo "Failed to add user \"$1\""; exit 1; }
   echo "Added user \"$1\""
 }
 
 # Function to remove a user
 function delete_user(){
-  sed -i "/$1/d" "/usr/local/apache/var/user.passwd" || { echo "Failed to delete user \"$1\""; exit 1; }
+  htpasswd -D "$PASSWD_FILE" "$1" || { echo "Failed to delete user \"$1\""; exit 1; }
   echo "Deleted user \"$1\""
 }
 
-# Main function to handle commands
+# Main function
 function main(){
   if [ -z "$1" ] || [ -z "$2" ]; then
     echo "Usage: $0 {add|del} <username>"
@@ -33,5 +35,4 @@ function main(){
   esac
 }
 
-# Run the main function with the arguments passed to the script
 main "$1" "$2"

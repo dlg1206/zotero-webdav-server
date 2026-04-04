@@ -6,7 +6,11 @@ name: zotero-webdav
 services:
   zotero-webdav:
     image: zotero-webdav
-    build: .
+    build:
+        context: .
+        dockerfile: Dockerfile
+        args:
+            SERVER_NAME: ${SERVER_NAME:-localhost}
     container_name: zotero-webdav
     pull_policy: never  # always use local copy
     ports:
